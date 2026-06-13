@@ -1,0 +1,136 @@
+<div class="container">
+    <div class="card">
+        <div class="card-header bg-primary text-white text-center">
+            <h2> Flight Booking Form</h2>
+        </div>
+
+        <div class="card-body">
+            <form #flightForm="ngForm" (ngSubmit)="onSubmit(flightForm)">
+
+                <div class="mb-3">
+                    <label class="form-label">Passenger Name*</label>
+                    <input type="text" class="form-control" name="passengerName" ngModel required
+                        #passengerName="ngModel">
+                    <small class="text-danger" *ngIf="passengerName.invalid && passengerName.touched">
+                        Passenger Name is required
+                    </small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email*</label>
+                    <input type="text" class="form-control" name="email" ngModel required #email="ngModel">
+                    <small class="text-danger" *ngIf="email.invalid && passengerName.touched">
+                        Valid Email is required
+                    </small>
+                </div>
+
+                <div class="mb-3">
+                    <label>Mobile Number*</label>
+                    <input type="number" class="form-control" name="mobileNo" ngModel required pattern="[0-9]{10}$"
+                        #mobileNo="ngModel">
+                    <small class="text-danger" *ngIf="mobileNo.invalid && mobileNo.touched">
+                        Enter Valid 10 Digit Mobile No
+                    </small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label d-block"> Gender*</label>
+                    <input type="radio" name="gender" value="Male" ngModel> Male
+                    <input type="radio" name="gender" value="Female" ngModel>Female
+                    <input type="radio" name="gender" value="Other" ngModel>Other
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Departure City*</label>
+                    <select class="form-control" name="departureCity" ngModel required>
+                        <option value="">Select City</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Bangalore">Bangalore</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Destination City*</label>
+                    <select class="form-control" name="destinationCity" ngModel required>
+                        <option value="">Select City</option>
+                        <option>Mumbai</option>
+                        <option>Pune</option>
+                        <option>Delhi</option>
+                        <option>Hyderabad</option>
+                        <option>Bangalore</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Journey Date*</label>
+                    <input type="date" class="form-control" name="journeyDate" ngModel required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Return Date</label>
+                    <input type="date" class="form-control" name="returnDate" ngModel>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Flight class</label>
+                    <select class="form-control" name="flightClass" ngModel>
+                        <option value="" selected disabled>
+                            Select Flight Class
+                        </option>
+                        <option>Economy</option>
+                        <option>Premium Economy</option>
+                        <option>Business</option>
+                        <option>First Class</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">No. of Passengers</label>
+                    <input type="number" class="form-control" name="Passengers" ngModel>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Meal Preference</label>
+                    <select class="form-control" name="mealPreference" ngModel>
+                        <option value="" selected disabled>Select Meal Preference</option>
+                        <option>Veg</option>
+                        <option>Non-veg</option>
+                        <option>Snacks</option>
+                        <option>FastFood</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label d-block">
+                        Additional Services
+                    </label>
+                    <input type="checkbox" name="extraBaggage" ngmodel>
+                    ExtraBaggage
+
+                    <input type="checkbox" name="priorityBoarding" ngModel class="ms-3">
+                    Priority Boarding
+                    <input type="checkbox" name="travelInsurance" ngModel class="ms-3">
+                    TravelInsurance
+
+                </div>
+
+                <div class="mb-3">
+                    <label>Address</label>
+                    <textarea class="form-control" rows="3" name="address" ngModel></textarea>
+                </div>
+                <div class="mb-3">
+                    <label>Special Request</label>
+                    <textarea class="form-control" rows="3" name="specialRequest" ngModel>
+
+                    </textarea>
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-success me-2" [disabled]="flightForm.invalid">
+                        Book Flight
+                    </button>
+
+                    <button type="reset" class="btn btn-danger">
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
